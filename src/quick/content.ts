@@ -67,7 +67,7 @@ export const steps = [
 export const impact = {
   kicker: 'Our progress',
   title: 'Early days, measured honestly.',
-  value: '5',
+  value: '6',
   label: 'partner doctors on board',
   body: 'Five doctors now work with us, including our mentor, who guides SOUL3 from the clinical side and is partnered with us in building it. Every new partner is one more step toward 100 physio clinics across Mumbai.',
   note: 'Clinical partners',
