@@ -11,6 +11,7 @@ import { INDIA_PATH, INDIA_VIEWBOX, MUMBAI } from './indiaMap';
 import { contact, faqs, hero, impact, modules, modulesIntro, overview, problem, sources, vision } from './content';
 import { CINEMATIC_URL } from '../viewMode';
 import './quick.css';
+import { pauseScroll, scrollToTarget, startSmoothScroll } from './smoothScroll';
 
 // Fades sections in once as they enter the viewport.
 const useReveal = () => {
@@ -58,8 +59,8 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menu ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    pauseScroll(menu);
+    return () => pauseScroll(false);
   }, [menu]);
 
   return (
@@ -89,21 +90,21 @@ const Header = () => {
         </div>
       </header>
 
-      <div className={`q-menu lg:hidden ${menu ? 'q-menu-open' : ''}`} aria-hidden={!menu}>
+      <div className={`q-menu lg:hidden ${menu ? 'q-menu-open' : ''}`} aria-hidden={!menu} data-lenis-prevent>
         <div className="q-wrap flex items-center justify-between h-20">
           <img src={logo} alt="SOUL3" className="h-10 w-auto" />
           <button className="q-nav-burger !bg-[#f4efe6] !text-[#14211f]" onClick={() => setMenu(false)} aria-label="Close menu"><X className="w-5 h-5" /></button>
         </div>
         <nav className="q-wrap flex flex-col mt-6">
           {[...nav, { href: '#contact', id: 'contact', label: 'Contact' }].map((n, i) => (
-            <a key={n.href} href={n.href} onClick={() => setMenu(false)} className="flex items-baseline gap-4 py-4 border-b border-[rgba(244,239,230,0.12)]">
+            <a key={n.href} href={n.href} onClick={e => { e.preventDefault(); setMenu(false); scrollToTarget(n.href); }} className="flex items-baseline gap-4 py-4 border-b border-[rgba(244,239,230,0.12)]">
               <span className="q-ui text-xs text-[#e8b04a]">0{i + 1}</span>
               <span className="text-[40px] leading-none tracking-[-0.02em]">{n.label}</span>
             </a>
           ))}
         </nav>
         <div className="q-wrap mt-10 flex flex-col gap-3">
-          <a href="#contact" onClick={() => setMenu(false)} className="q-btn justify-center bg-[#e3a737] text-[#14211f]">Book a consult <ArrowRight className="w-4 h-4" /></a>
+          <a href="#contact" onClick={e => { e.preventDefault(); setMenu(false); scrollToTarget('#contact'); }} className="q-btn justify-center bg-[#e3a737] text-[#14211f]">Book a consult <ArrowRight className="w-4 h-4" /></a>
           <a href={CINEMATIC_URL} className="q-btn justify-center border border-[rgba(244,239,230,0.3)]"><Play className="w-4 h-4" /> Watch the SOUL3 story</a>
         </div>
       </div>
@@ -365,6 +366,8 @@ export const QuickMode = () => {
     document.title = 'SOUL3 · Rehabilitation for body, brain and mind';
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => startSmoothScroll(), []);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
