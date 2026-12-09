@@ -363,8 +363,10 @@
 .q-share-node { display: flex; align-items: center; gap: 18px; }
 .q-share-icon { width: 80px; height: 80px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 .q-pipe { position: relative; display: block; width: 0; height: 44px; margin: 6px 0 6px 40px; border-left: 1.5px dashed var(--q-line-2); }
-.q-pipe > span { position: absolute; left: -4.75px; top: 0; width: 8px; height: 8px; border-radius: 999px; background: var(--q-gold); animation: q-flow-y 2s linear infinite; }
-@keyframes q-flow-y { from { top: -4px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 4px); opacity: 0; } }
+/* The dot rides a track as long as the pipe, so it moves with transform only (no layout per frame). */
+.q-pipe > span { position: absolute; left: -4.75px; top: -4px; width: 8px; height: 100%; animation: q-flow-y 2s linear infinite; }
+.q-pipe > span::before { content: ''; position: absolute; left: 0; top: 0; width: 8px; height: 8px; border-radius: 999px; background: var(--q-gold); }
+@keyframes q-flow-y { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateY(100%); opacity: 0; } }
 @media (min-width: 1024px) {
   .q-share { flex-direction: row; align-items: flex-start; }
   .q-share-item { flex-direction: row; align-items: flex-start; flex: 1 1 0; }
@@ -372,9 +374,12 @@
   .q-share-node { flex-direction: column; align-items: center; text-align: center; gap: 14px; width: 170px; flex-shrink: 0; }
   .q-share-icon { width: 96px; height: 96px; }
   .q-pipe { flex: 1; width: auto; height: 0; margin: 48px 4px 0; border-left: 0; border-top: 1.5px dashed var(--q-line-2); }
-  .q-pipe > span { top: -4.75px; left: 0; animation-name: q-flow-x; }
-  @keyframes q-flow-x { from { left: -4px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 4px); opacity: 0; } }
+  .q-pipe > span { top: -4.75px; left: -4px; width: 100%; height: 8px; animation-name: q-flow-x; }
+  @keyframes q-flow-x { from { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
 }
+
+/* Sections out of view stop their loops (set by useOffscreenPause in QuickMode). */
+.q-paused, .q-paused * { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .q-scroll-slow, .q-scroll-cloud, .q-scroll-fast, .q-hoops, .q-knee-bar, .q-pipe > span { animation: none !important; }

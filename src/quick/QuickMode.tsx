@@ -11,6 +11,7 @@ import { INDIA_PATH, INDIA_VIEWBOX, MUMBAI } from './indiaMap';
 import { contact, faqs, hero, impact, modules, problem, sources, vision } from './content';
 import { CINEMATIC_URL } from '../viewMode';
 import './quick.css';
+import { Companion } from '../mascots/Companion';
 import { pauseScroll, scrollToTarget, startSmoothScroll } from './smoothScroll';
 
 // Fades sections in once as they enter the viewport.
@@ -23,6 +24,17 @@ const useReveal = () => {
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+};
+
+// Pauses looping animations in sections that are off screen, so only what you can see animates.
+const useOffscreenPause = () => {
+  useEffect(() => {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => e.target.classList.toggle('q-paused', !e.isIntersecting));
+    }, { rootMargin: '200px 0px' });
+    document.querySelectorAll('#top > section, #top > footer').forEach(el => io.observe(el));
     return () => io.disconnect();
   }, []);
 };
@@ -230,6 +242,7 @@ const StatTiles = () => {
 
 export const QuickMode = () => {
   useReveal();
+  useOffscreenPause();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -250,6 +263,7 @@ export const QuickMode = () => {
   return (
     <div className="q-root" id="top">
       <Header />
+      <Companion />
 
       {/* Hero over the Mumbai sunrise artwork */}
       <section className="relative min-h-[100svh] flex items-start lg:items-center overflow-hidden">
