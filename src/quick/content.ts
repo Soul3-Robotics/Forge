@@ -40,6 +40,60 @@ export const problem = {
   ] as { id: string; value: string; label: string; note: string; source: SourceKey }[],
 };
 
+// What we do: wear the device, play the game, see the progress.
+export const services = {
+  kicker: 'What we do',
+  title: ['Rehab that feels', 'like a game.'],
+  body: 'Smart devices do the therapy. Games keep patients going. Every move is measured.',
+  device: {
+    kicker: 'The exoskeleton',
+    title: ['A second pair of hands', 'for every therapist.'],
+    line: 'A rehabilitation exoskeleton that guides each movement and records every session.',
+    features: [
+      { name: 'Guided motion', line: 'Supports each repetition.' },
+      { name: 'Measured progress', line: 'Every session is on record.' },
+      { name: 'Motivating therapy', line: 'Games that keep patients going.' },
+    ],
+    close: 'Your therapist stays in charge. The machine does the heavy lifting.',
+  },
+  edge: {
+    kicker: 'What sets us apart',
+    title: ['Other robots move the limb.', 'SOUL3 also reads the muscle and treats it.'],
+    features: [
+      { name: 'EMG muscle sensing', line: "Moves when the patient's muscle fires.", next: false },
+      { name: 'Built in electrotherapy', line: 'Stimulates muscles to aid recovery.', next: false },
+      { name: 'Photobiomodulation', line: 'Light therapy for pain relief.', next: true },
+    ],
+    close: 'Movement, muscle and healing. All in one device.',
+  },
+  app: {
+    kicker: 'The SOUL3 app',
+    title: ['Every session,', 'in the palm of your hand.'],
+    line: 'Therapists run the exoskeleton from one phone app over Bluetooth, calibrated to each patient.',
+    features: [
+      { name: 'Manual', line: 'Move each joint by hand.' },
+      { name: 'Sweep', line: 'Smooth, repeated range of motion.' },
+      { name: 'Resist', line: 'Builds strength against gentle load.' },
+      { name: 'EMG', line: 'Moves when the muscle fires.' },
+      { name: 'Thermo', line: 'Heat and cold therapy.' },
+    ],
+    close: 'Five therapy modes. One tap to switch.',
+  },
+  game: { title: 'Therapy games', line: 'Bend your arm and the balloon rises. Every rep is a move in the game.', hud: ['Reps 8 / 15', 'Elbow 62°'] },
+  share: {
+    title: 'Every move, shared.',
+    line: 'Data travels from the device to SOUL3, on to your physio, and back to you in the SOUL3 app.',
+    nodes: [
+      { id: 'device', name: 'Device', line: 'Records every rep' },
+      { id: 'soul3', name: 'SOUL3', line: 'Turns it into insight' },
+      { id: 'physio', name: 'Your physio', line: 'Adjusts your plan' },
+      { id: 'app', name: 'You, in the app', line: 'See progress daily' },
+    ],
+  },
+  uses: ['Physiotherapy', 'Neuro-rehab', 'Mental wellbeing'],
+  partner: 'Delivered at partner physio centres and at home.',
+};
+
 export const modulesIntro = {
   kicker: 'What we do',
   title: 'One system for every part of getting better.',
@@ -103,8 +157,8 @@ export const founders = {
     { id: 'founder2', name: 'Taher Hotelwala', role: 'Co-founder', bio: 'B.Tech in Robotics and AI.', linkedin: '', placeholder: false },
     { id: 'founder3', name: 'Fardin Pirjade', role: 'Co-founder', bio: 'B.E in Electronics and Telecommunications.', linkedin: '', placeholder: false },
   ],
-  // Mentor and first clinical partner. Fill in once confirmed; placeholder styling shows until then.
-  mentor: { id: 'mentor', name: 'Dr. Name Surname', title: 'Mentor and clinical partner', specialty: 'Specialty, e.g. Physiotherapist', bio: 'One line on their experience and how they guide SOUL3.', linkedin: '', placeholder: true },
+  // Mentor and first clinical partner.
+  mentor: { id: 'mentor', name: 'Dr. Virag Shah', title: 'Mentor and clinical partner', specialty: 'Clinical Physiotherapist', bio: 'Brings hands on clinical experience to every SOUL3 programme, making sure our devices, games and plans work for real patients in real clinics.', linkedin: '', placeholder: false },
 };
 
 export const faqs = [

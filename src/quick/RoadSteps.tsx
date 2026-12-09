@@ -30,8 +30,8 @@ const useInView = <T extends Element>() => {
 const Banner = ({ s, tone }: { s: typeof steps[number]; tone: 'paper' | 'gold' }) => (
   <div className={`q-banner ${tone === 'gold' ? 'q-banner-gold' : ''}`}>
     <div className="flex items-baseline gap-3 mb-2">
-      <span className="q-num text-[34px] leading-none text-[var(--q-banner-num)]">{s.n}</span>
-      <h3 className="text-[24px] leading-tight">{s.title}</h3>
+      <span className="q-num text-[30px] leading-none text-[var(--q-banner-num)]">{s.n}</span>
+      <h3 className="text-[20px] leading-tight">{s.title}</h3>
     </div>
     <p className="q-ui text-[14px] leading-relaxed opacity-80">{s.body}</p>
   </div>

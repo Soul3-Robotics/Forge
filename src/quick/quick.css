@@ -302,3 +302,86 @@
 .q-logo-slot { height: 88px; min-width: 180px; border-radius: 20px; border: 1.5px dashed var(--q-line-2); display: flex; align-items: center; justify-content: center; color: var(--q-mute); }
 .q-logo { height: 64px; width: auto; object-fit: contain; }
 @media (min-width: 768px) { .q-logo-slot { height: 110px; min-width: 240px; } .q-logo { height: 84px; } }
+
+/* What we do: Wear, Play, Track bento */
+.q-bento { border-radius: 32px; overflow: hidden; }
+.q-bento.q-light { background: #f4efe6; }
+.q-bento-surface { background: var(--q-surface); border: 1px solid var(--q-line); }
+.q-step { display: inline-flex; align-items: center; gap: 10px; font-family: 'Newsreader', Georgia, serif; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--q-gold); }
+.q-step .q-num { width: 28px; height: 28px; border-radius: 999px; border: 1.5px solid currentColor; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0; }
+.q-tag { font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--q-line-2); color: var(--q-ink); }
+.q-use { font-size: 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--q-line-2); color: var(--q-ink); }
+.q-game { border-radius: 22px; overflow: hidden; border: 1px solid var(--q-line-2); }
+
+.q-shin { transform-box: view-box; transform-origin: 150px 175px; animation: q-knee 8s ease-in-out infinite; }
+@keyframes q-knee { 0%, 25%, 50%, 75%, 100% { transform: rotate(0deg); } 12.5%, 37.5%, 62.5%, 87.5% { transform: rotate(48deg); } }
+.q-hub { transform-box: fill-box; transform-origin: center; animation: q-spin 6s linear infinite; }
+@keyframes q-spin { to { transform: rotate(360deg); } }
+.q-pulse-dot { animation: q-blink 1.6s ease-in-out infinite; }
+@keyframes q-blink { 50% { opacity: 0.25; } }
+.q-ripple { transform-box: fill-box; transform-origin: center; animation: q-ripple 1.4s ease-out infinite; }
+@keyframes q-ripple { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(1.35); opacity: 0; } }
+.q-zap { stroke-dasharray: 40; animation: q-zap 1.4s linear infinite; }
+@keyframes q-zap { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+.q-heat { animation: q-heat 1.8s ease-in-out infinite; }
+@keyframes q-heat { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(-4px); opacity: 0.55; } }
+.q-snow { transform-box: fill-box; transform-origin: center; animation: q-spin 10s linear infinite; }
+.q-needle { transform-box: fill-box; transform-origin: 100% 50%; animation: q-needle 6s ease-in-out infinite; }
+@keyframes q-needle { 0%, 33.3%, 66.6%, 100% { transform: rotate(0deg); } 16.6%, 50%, 83.3% { transform: rotate(150deg); } }
+.q-star { opacity: 0.2; }
+.q-star-2-1 { animation: q-star-2-1 4s linear infinite; }
+@keyframes q-star-2-1 { 0%, 23.5% { opacity: 0.2; } 25%, 97% { opacity: 1; } 100% { opacity: 0.2; } }
+.q-star-2-2 { animation: q-star-2-2 4s linear infinite; }
+@keyframes q-star-2-2 { 0%, 73.5% { opacity: 0.2; } 75%, 97% { opacity: 1; } 100% { opacity: 0.2; } }
+.q-star-4-1 { animation: q-star-4-1 8s linear infinite; }
+@keyframes q-star-4-1 { 0%, 11% { opacity: 0.2; } 12.5%, 97% { opacity: 1; } 100% { opacity: 0.2; } }
+.q-star-4-2 { animation: q-star-4-2 8s linear infinite; }
+@keyframes q-star-4-2 { 0%, 36% { opacity: 0.2; } 37.5%, 97% { opacity: 1; } 100% { opacity: 0.2; } }
+.q-star-4-3 { animation: q-star-4-3 8s linear infinite; }
+@keyframes q-star-4-3 { 0%, 61% { opacity: 0.2; } 62.5%, 97% { opacity: 1; } 100% { opacity: 0.2; } }
+.q-star-4-4 { animation: q-star-4-4 8s linear infinite; }
+@keyframes q-star-4-4 { 0%, 86% { opacity: 0.2; } 87.5%, 97% { opacity: 1; } 100% { opacity: 0.2; } }
+.q-ring { stroke-dasharray: 0 100; transition: stroke-dasharray 1.6s cubic-bezier(.2,.7,.2,1) 0.3s; }
+.q-in .q-ring { stroke-dasharray: 78 100; }
+.q-bar { transform: scaleY(0); transform-origin: bottom; transition: transform 0.9s cubic-bezier(.2,.7,.2,1) 0.4s; }
+.q-in .q-bar { transform: scaleY(1); }
+/* Tablet game: scrolling scenery, hoops and a balloon on a 2s knee beat */
+.q-scroll-slow { animation: q-scroll 24s linear infinite; }
+.q-scroll-cloud { animation: q-scroll 40s linear infinite; }
+.q-scroll-fast { animation: q-scroll 12s linear infinite; }
+@keyframes q-scroll { to { transform: translateX(-480px); } }
+.q-hoops { animation: q-hoops 2s linear infinite; }
+@keyframes q-hoops { to { transform: translateX(-160px); } }
+.q-balloon { animation: q-balloon 2s ease-in-out infinite; transform: translateY(175px); }
+@keyframes q-balloon { 0%, 100% { transform: translateY(175px); } 50% { transform: translateY(108px); } }
+.q-knee-bar { transform-box: fill-box; transform-origin: bottom; animation: q-knee-bar 2s ease-in-out infinite; }
+@keyframes q-knee-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+
+/* Data path: device, SOUL3, physio, app */
+.q-share { display: flex; flex-direction: column; }
+.q-share-item { display: flex; flex-direction: column; }
+.q-share-node { display: flex; align-items: center; gap: 18px; }
+.q-share-icon { width: 80px; height: 80px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.q-pipe { position: relative; display: block; width: 0; height: 44px; margin: 6px 0 6px 40px; border-left: 1.5px dashed var(--q-line-2); }
+.q-pipe > span { position: absolute; left: -4.75px; top: 0; width: 8px; height: 8px; border-radius: 999px; background: var(--q-gold); animation: q-flow-y 2s linear infinite; }
+@keyframes q-flow-y { from { top: -4px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: calc(100% - 4px); opacity: 0; } }
+@media (min-width: 1024px) {
+  .q-share { flex-direction: row; align-items: flex-start; }
+  .q-share-item { flex-direction: row; align-items: flex-start; flex: 1 1 0; }
+  .q-share-item:first-child { flex: 0 0 auto; }
+  .q-share-node { flex-direction: column; align-items: center; text-align: center; gap: 14px; width: 170px; flex-shrink: 0; }
+  .q-share-icon { width: 96px; height: 96px; }
+  .q-pipe { flex: 1; width: auto; height: 0; margin: 48px 4px 0; border-left: 0; border-top: 1.5px dashed var(--q-line-2); }
+  .q-pipe > span { top: -4.75px; left: 0; animation-name: q-flow-x; }
+  @keyframes q-flow-x { from { left: -4px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 4px); opacity: 0; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-scroll-slow, .q-scroll-cloud, .q-scroll-fast, .q-hoops, .q-knee-bar, .q-pipe > span { animation: none !important; }
+  .q-balloon { animation: none !important; transform: translateY(108px); }
+  .q-shin, .q-hub, .q-pulse-dot, .q-ripple, .q-zap, .q-heat, .q-snow, .q-needle, .q-star { animation: none !important; }
+  .q-star { opacity: 1; }
+}
+
+/* The hand photo is cut off at the wrist; fade that edge out instead of a hard line. */
+.q-hand-img { -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent 100%); mask-image: linear-gradient(to bottom, #000 85%, transparent 100%); }

@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Image as ImageIcon, Mail, MapPin, Menu, Phone, Play, Plus, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, ArrowUpRight, Image as ImageIcon, Mail, MapPin, Menu, Phone, Play, Plus, X } from 'lucide-react';
 import logo from '../assets/logo.webp';
 import riidlLogo from '../assets/supporters/riidl.png';
 import somaiyaLogo from '../assets/supporters/somaiya.png';
 import heroImg from '../assets/background.webp';
-import { Mockup } from './Mockups';
+import { WhatWeDo } from './WhatWeDo';
 import { RoadSteps } from './RoadSteps';
 import { Founders } from './Founders';
 import { INDIA_PATH, INDIA_VIEWBOX, MUMBAI } from './indiaMap';
-import { contact, faqs, hero, impact, modules, modulesIntro, overview, problem, sources, vision } from './content';
+import { contact, faqs, hero, impact, modules, problem, sources, vision } from './content';
 import { CINEMATIC_URL } from '../viewMode';
 import './quick.css';
 import { pauseScroll, scrollToTarget, startSmoothScroll } from './smoothScroll';
@@ -137,7 +137,7 @@ const StatTiles = () => {
         <p className="q-ui q-tile-tag">Stroke in India</p>
         <div className="flex items-end justify-between gap-6 mt-4">
           <div>
-            <p className="q-num text-5xl md:text-[56px]">{strokes.value}</p>
+            <p className="q-num text-[42px] md:text-[48px]">{strokes.value}</p>
             <p className="text-xl leading-snug mt-2 max-w-[16rem]">{strokes.label}</p>
           </div>
           <div className="flex items-end gap-3 h-28 shrink-0" aria-hidden>
@@ -162,7 +162,7 @@ const StatTiles = () => {
             <circle cx="40" cy="40" r={r} fill="none" stroke="var(--q-teal)" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${c * 0.845} ${c}`} />
           </svg>
         </div>
-        <p className="q-num text-[44px] text-[var(--q-teal)]">{gap.value}</p>
+        <p className="q-num text-[38px] text-[var(--q-teal)]">{gap.value}</p>
         <p className="text-lg leading-snug mt-1">{gap.label}</p>
         <TileFoot s={gap} />
       </div>
@@ -178,7 +178,7 @@ const StatTiles = () => {
             </span>
           ))}
         </div>
-        <p className="q-num text-[44px]">{psd.value}</p>
+        <p className="q-num text-[38px]">{psd.value}</p>
         <p className="text-lg leading-snug mt-1">{psd.label}</p>
         <TileFoot s={psd} />
       </div>
@@ -205,7 +205,7 @@ const StatTiles = () => {
         <div className="grid grid-cols-10 gap-1 my-5 w-fit" aria-hidden>
           {Array.from({ length: 40 }, (_, i) => <span key={i} className={`w-2.5 h-2.5 rounded-full ${i < 20 ? 'bg-[var(--q-surface-3)]' : 'bg-[var(--q-teal)]'}`} />)}
         </div>
-        <p className="q-num text-[44px] text-[var(--q-teal)]">{living.value}</p>
+        <p className="q-num text-[38px] text-[var(--q-teal)]">{living.value}</p>
         <p className="text-lg leading-snug mt-1">{living.label}</p>
         <TileFoot s={living} />
       </div>
@@ -220,139 +220,11 @@ const StatTiles = () => {
           <line x1="12" y1="24" x2="68" y2="24" stroke="#e8b04a" strokeOpacity="0.35" strokeWidth="1" />
           <line x1="12" y1="56" x2="68" y2="56" stroke="#e8b04a" strokeOpacity="0.35" strokeWidth="1" />
         </svg>
-        <p className="q-num text-[44px] text-[#e8b04a]">{global.value}</p>
+        <p className="q-num text-[38px] text-[#e8b04a]">{global.value}</p>
         <p className="text-lg leading-snug mt-1">{global.label}</p>
         <TileFoot s={global} />
       </div>
     </div>
-  );
-};
-
-// Continuously drifting card rail. Pauses on hover, while a card is open,
-// while dragging and when off screen. Arrows and drag nudge it.
-const SPEED = 38; // px per second
-const CareCarousel = () => {
-  const rail = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<string | null>(null);
-  const state = useRef({ offset: 0, hover: false, drag: null as null | { x: number; start: number; moved: boolean }, tween: null as null | { from: number; to: number; t0: number }, visible: false });
-  const openRef = useRef<string | null>(null);
-  useEffect(() => { openRef.current = open; }, [open]);
-
-  useEffect(() => {
-    const el = rail.current;
-    if (!el) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const io = new IntersectionObserver(([e]) => { state.current.visible = e.isIntersecting; });
-    io.observe(el);
-    let last = performance.now();
-    let raf = 0;
-    const loop = (now: number) => {
-      const s = state.current;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const half = el.scrollWidth / 2;
-      if (s.tween) {
-        const p = Math.min(1, (now - s.tween.t0) / 700);
-        const ease = 1 - Math.pow(1 - p, 3);
-        s.offset = s.tween.from + (s.tween.to - s.tween.from) * ease;
-        if (p === 1) s.tween = null;
-      } else if (!reduce && s.visible && !s.hover && !s.drag && !openRef.current) {
-        s.offset += SPEED * dt;
-      }
-      if (half > 0) {
-        if (s.offset >= half) { s.offset -= half; if (s.tween) { s.tween.from -= half; s.tween.to -= half; } if (s.drag) s.drag.start -= half; }
-        if (s.offset < 0) { s.offset += half; if (s.tween) { s.tween.from += half; s.tween.to += half; } if (s.drag) s.drag.start += half; }
-      }
-      el.style.transform = `translate3d(${-s.offset}px,0,0)`;
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); };
-  }, []);
-
-  const go = (dir: 1 | -1) => {
-    const card = rail.current?.querySelector<HTMLElement>('.q-card');
-    if (!card) return;
-    const s = state.current;
-    const step = card.offsetWidth + parseFloat(getComputedStyle(rail.current!).columnGap || '24');
-    s.tween = { from: s.offset, to: s.offset + dir * step, t0: performance.now() };
-  };
-
-  const onDown = (e: React.PointerEvent) => {
-    if ((e.target as HTMLElement).closest('button, a')) return;
-    state.current.tween = null;
-    state.current.drag = { x: e.clientX, start: state.current.offset, moved: false };
-  };
-  const onMove = (e: React.PointerEvent) => {
-    const d = state.current.drag;
-    if (!d) return;
-    const dx = e.clientX - d.x;
-    if (Math.abs(dx) > 4 && !d.moved) { d.moved = true; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); }
-    if (d.moved) state.current.offset = d.start - dx;
-  };
-  const onUp = () => { state.current.drag = null; };
-
-  const arrows = (small?: boolean) => (
-    <>
-      <button className={`q-arrow ${small ? '!w-14 !h-14' : ''}`} onClick={() => go(-1)} aria-label="Previous"><ArrowLeft className="w-6 h-6" strokeWidth={2.5} /></button>
-      <button className={`q-arrow ${small ? '!w-14 !h-14' : ''}`} onClick={() => go(1)} aria-label="Next"><ArrowRight className="w-6 h-6" strokeWidth={2.5} /></button>
-    </>
-  );
-
-  return (
-    <section id="care" className="q-dark py-20 md:py-32 scroll-mt-16 overflow-hidden">
-      <div className="q-wrap flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-12 md:mb-16">
-        <div className="q-reveal max-w-2xl">
-          <p className="q-kicker mb-5">{modulesIntro.kicker}</p>
-          <h2 className="text-[40px] md:text-6xl leading-[1.04] tracking-[-0.02em]">{modulesIntro.title}</h2>
-          <p className="q-ui text-lg text-[var(--q-soft)] mt-6 leading-relaxed">{modulesIntro.body}</p>
-        </div>
-        <div className="q-reveal hidden md:flex gap-4 shrink-0">{arrows()}</div>
-      </div>
-
-      <div
-        className="q-viewport"
-        onMouseEnter={() => { state.current.hover = true; }}
-        onMouseLeave={() => { state.current.hover = false; state.current.drag = null; }}
-        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-      >
-        <div ref={rail} className="q-rail">
-          {[0, 1].map(copy => modules.map((m, i) => {
-            const key = `${m.id}-${copy}`;
-            const isOpen = open === key;
-            return (
-              <article key={key} className="q-card q-light" data-open={isOpen} aria-hidden={copy === 1 || undefined}>
-                <div className="q-card-stage">
-                  <div className="q-mock"><Mockup id={m.id} /></div>
-                  <div className="q-chip"><span className="w-2 h-2 rounded-full bg-[#1f8f86]" />{m.chip}</div>
-                </div>
-                <div className="relative px-7 md:px-8 pt-8 pb-7 flex items-end justify-between gap-5 flex-1">
-                  <div>
-                    <p className="q-ui text-[11px] tracking-[0.14em] uppercase text-[var(--q-gold)] mb-2.5">0{i + 1} · {m.tag}</p>
-                    <h3 className="text-[28px] md:text-[32px] leading-[1.04] tracking-[-0.02em] text-[var(--q-ink)]">{m.title}</h3>
-                    <p className="q-ui text-[14px] text-[var(--q-soft)] mt-3 leading-relaxed">{m.body}</p>
-                  </div>
-                  <button className="q-plus-btn" tabIndex={copy === 1 ? -1 : 0} onClick={() => setOpen(isOpen ? null : key)} aria-expanded={isOpen} aria-label={`${isOpen ? 'Hide' : 'Show'} details for ${m.tag}`}>
-                    <Plus className="w-6 h-6" strokeWidth={2.5} />
-                  </button>
-                </div>
-                <div className="q-detail" aria-hidden={!isOpen}>
-                  <p className="q-ui text-[11px] tracking-[0.14em] uppercase text-[#e8b04a] mb-4">What's included</p>
-                  <ul>
-                    {m.points.map(p => (
-                      <li key={p} className="text-[22px] md:text-2xl leading-snug py-3.5 border-b border-[rgba(244,239,230,0.14)]">{p}</li>
-                    ))}
-                  </ul>
-                  <a href="#contact" tabIndex={isOpen ? 0 : -1} onClick={() => setOpen(null)} className="q-ui mt-7 inline-flex items-center gap-2 text-[#e8b04a] text-sm">Ask about {m.tag.toLowerCase()} <ArrowRight className="w-4 h-4" /></a>
-                </div>
-              </article>
-            );
-          }))}
-        </div>
-      </div>
-
-      <div className="q-wrap flex md:hidden gap-3 mt-8">{arrows(true)}</div>
-    </section>
   );
 };
 
@@ -384,11 +256,10 @@ export const QuickMode = () => {
         <img src={heroImg} alt="" className="q-hero-img" fetchPriority="high" />
         <div className="relative q-wrap pt-32 pb-16 md:pt-36">
           <div className="q-reveal max-w-3xl">
-            <p className="q-kicker !text-[#7a520c] mb-6">{hero.kicker}</p>
-            <h1 className="text-[46px] leading-[1.0] md:text-7xl lg:text-[72px] xl:text-[82px] tracking-[-0.025em] text-[#14211f]">
+            <h1 className="text-[40px] leading-[1.02] md:text-[56px] lg:text-[60px] xl:text-[66px] tracking-[-0.025em] text-[#14211f]">
               {hero.title[0]}<br /><em className="text-[#1a6f68]">{hero.title[1]}</em>
             </h1>
-            <p className="q-ui text-[17px] md:text-lg leading-relaxed text-[#2c3a37] mt-7 max-w-xl">{hero.body}</p>
+            <p className="q-ui text-base md:text-[17px] leading-relaxed text-[#2c3a37] mt-7 max-w-xl">{hero.body}</p>
             <div className="flex flex-wrap gap-3 mt-9">
               <a href="#contact" className="q-btn q-btn-primary">{hero.primary} <ArrowRight className="w-4 h-4" /></a>
               <a href="#care" className="q-btn q-btn-ghost bg-[rgba(255,253,248,0.6)] backdrop-blur-sm">{hero.secondary}</a>
@@ -397,27 +268,21 @@ export const QuickMode = () => {
         </div>
       </section>
 
-      {/* Overview line */}
-      <section className="py-24 md:py-36">
-        <div className="q-wrap q-reveal">
-          <h2 className="text-[40px] md:text-7xl leading-[1.04] tracking-[-0.025em] max-w-5xl">{overview.line} <em className="text-[var(--q-teal)]">{overview.accent}</em></h2>
-          <p className="q-ui text-lg md:text-xl text-[var(--q-soft)] mt-8 max-w-2xl leading-relaxed">{overview.body}</p>
-        </div>
-      </section>
+      <WhatWeDo />
 
       {/* Vision: statement, the SOUL3 acronym, and four goals as a staircase */}
       <section id="vision" className="q-night relative overflow-hidden py-24 md:py-36 scroll-mt-16">
         <div className="q-wrap">
           <div className="q-reveal text-center max-w-4xl mx-auto">
             <p className="q-kicker mb-6">{vision.kicker}</p>
-            <h2 className="text-[40px] md:text-7xl leading-[1.04] tracking-[-0.025em]">{vision.title[0]} <em className="text-[var(--q-gold)]">{vision.title[1]}</em></h2>
-            <p className="q-ui text-lg md:text-xl text-[var(--q-soft)] mt-7 max-w-xl mx-auto leading-relaxed">{vision.body[0]}<strong className="font-bold text-[var(--q-gold)]">{vision.body[1]}</strong>{vision.body[2]}</p>
+            <h2 className="text-[34px] md:text-[54px] leading-[1.04] tracking-[-0.025em]">{vision.title[0]} <em className="text-[var(--q-gold)]">{vision.title[1]}</em></h2>
+            <p className="q-ui text-base md:text-[17px] md:text-xl text-[var(--q-soft)] mt-7 max-w-xl mx-auto leading-relaxed">{vision.body[0]}<strong className="font-bold text-[var(--q-gold)]">{vision.body[1]}</strong>{vision.body[2]}</p>
           </div>
 
           <ol className="q-reveal grid grid-cols-5 mt-16 md:mt-24 border-y border-[var(--q-line)]" aria-label="What SOUL3 stands for">
             {vision.acronym.map((a, i) => (
               <li key={a.l} className={`q-acro flex flex-col items-center text-center py-7 md:py-10 px-1 ${i ? 'border-l border-[var(--q-line)]' : ''}`} style={{ transitionDelay: `${i * 0.08}s` }}>
-                <span className={`q-num text-[44px] sm:text-6xl md:text-[110px] leading-none ${i === 4 ? 'text-[var(--q-gold)]' : ''}`}>{i === 4 ? <>×3</> : a.l}</span>
+                <span className={`q-num text-[40px] sm:text-5xl md:text-[84px] leading-none ${i === 4 ? 'text-[var(--q-gold)]' : ''}`}>{i === 4 ? <>×3</> : a.l}</span>
                 <span className="q-ui text-[11px] sm:text-sm md:text-base text-[var(--q-soft)] mt-3 md:mt-4 leading-tight">{a.w}</span>
               </li>
             ))}
@@ -432,18 +297,16 @@ export const QuickMode = () => {
               {vision.roadmap.map((r, i) => (
                 <li key={r.when} className={`q-reveal q-stair q-stair-${i + 1}`} style={{ transitionDelay: `${i * 0.15}s` }}>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-3 sm:mb-5">
-                    <span className="q-stair-badge"><span className="q-num text-sm sm:text-xl">{i + 1}</span></span>
+                    <span className="q-stair-badge"><span className="q-num text-sm sm:text-lg">{i + 1}</span></span>
                     <p className="q-ui text-[8px] sm:text-[11px] lg:text-[12px] uppercase tracking-[0.08em] sm:tracking-[0.16em] opacity-80 leading-snug">{r.when} · {r.where}</p>
                   </div>
-                  <p className="text-[12px] sm:text-[18px] lg:text-[26px] leading-[1.18]">{r.what}</p>
+                  <p className="text-[12px] sm:text-[16px] lg:text-[21px] leading-[1.18]">{r.what}</p>
                 </li>
               ))}
             </ol>
           </div>
         </div>
       </section>
-
-      <CareCarousel />
 
       {/* Problem in numbers */}
       <section id="problem" className="relative overflow-hidden py-24 md:py-32 scroll-mt-16">
@@ -461,7 +324,7 @@ export const QuickMode = () => {
         <div className="relative q-wrap">
           <div className="q-reveal max-w-3xl mb-12 md:mb-16">
             <p className="q-kicker mb-5">{problem.kicker}</p>
-            <h2 className="text-[40px] md:text-6xl leading-[1.04] tracking-[-0.025em]">{problem.title}</h2>
+            <h2 className="text-[34px] md:text-[46px] leading-[1.04] tracking-[-0.025em]">{problem.title}</h2>
           </div>
           <StatTiles />
         </div>
@@ -472,7 +335,7 @@ export const QuickMode = () => {
         <div className="q-wrap">
           <div className="q-reveal mb-12 md:mb-4 max-w-2xl">
             <p className="q-kicker mb-5">How it works</p>
-            <h2 className="text-[40px] md:text-6xl leading-[1.04] tracking-[-0.025em]">From first visit to <em className="text-[var(--q-gold)]">walking out.</em></h2>
+            <h2 className="text-[34px] md:text-[46px] leading-[1.04] tracking-[-0.025em]">From first visit to <em className="text-[var(--q-gold)]">walking out.</em></h2>
           </div>
           <RoadSteps />
         </div>
@@ -483,15 +346,15 @@ export const QuickMode = () => {
         <div className="q-wrap grid lg:grid-cols-[1fr_1fr] gap-12 lg:gap-20 items-end">
           <div className="q-reveal">
             <p className="q-kicker mb-5">{impact.kicker}</p>
-            <h2 className="text-[40px] md:text-6xl leading-[1.04] tracking-[-0.025em]">{impact.title}</h2>
-            <p className="q-ui text-lg text-[var(--q-soft)] mt-6 max-w-md leading-relaxed">{impact.body}</p>
+            <h2 className="text-[34px] md:text-[46px] leading-[1.04] tracking-[-0.025em]">{impact.title}</h2>
+            <p className="q-ui text-base md:text-[17px] text-[var(--q-soft)] mt-6 max-w-md leading-relaxed">{impact.body}</p>
           </div>
           <div className="q-reveal">
             <div className="flex items-end gap-5">
-              <p className="q-num text-[140px] md:text-[200px] leading-[0.8] text-[var(--q-teal)]">{impact.value}</p>
+              <p className="q-num text-[110px] md:text-[150px] leading-[0.8] text-[var(--q-teal)]">{impact.value}</p>
               <div className="pb-2 md:pb-4">
                 <span className="q-ui inline-block text-[11px] uppercase tracking-[0.14em] text-[var(--q-gold)] border border-[var(--q-line-2)] rounded-full px-3 py-1 mb-3">{impact.note}</span>
-                <p className="text-2xl md:text-3xl leading-tight max-w-[14rem]">{impact.label}</p>
+                <p className="text-xl md:text-2xl leading-tight max-w-[14rem]">{impact.label}</p>
               </div>
             </div>
             <div className="mt-10">
@@ -514,13 +377,13 @@ export const QuickMode = () => {
         <div className="q-wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-24">
           <div className="q-reveal">
             <p className="q-kicker mb-5">Questions</p>
-            <h2 className="text-[40px] md:text-6xl tracking-[-0.025em]">Good to know.</h2>
+            <h2 className="text-[34px] md:text-[46px] tracking-[-0.025em]">Good to know.</h2>
           </div>
           <div className="border-t border-[var(--q-line-2)]">
             {faqs.map(f => (
               <details key={f.q} className="q-faq q-reveal border-b border-[var(--q-line-2)]">
                 <summary className="flex items-center justify-between gap-6 py-7">
-                  <span className="text-2xl md:text-[28px]">{f.q}</span>
+                  <span className="text-xl md:text-[22px]">{f.q}</span>
                   <span className="q-plus w-11 h-11 rounded-2xl bg-[#e3a737] text-[#14211f] inline-flex items-center justify-center shrink-0"><Plus className="w-5 h-5" strokeWidth={2.5} /></span>
                 </summary>
                 <p className="q-ui text-base text-[var(--q-soft)] leading-relaxed pb-8 max-w-2xl">{f.a}</p>
@@ -547,8 +410,8 @@ export const QuickMode = () => {
         <div className="q-wrap grid lg:grid-cols-2 gap-16 lg:gap-24">
           <div className="q-reveal">
             <p className="q-kicker mb-6">Contact</p>
-            <h2 className="text-5xl md:text-7xl leading-[1.0] tracking-[-0.025em]">Start the <em className="text-[var(--q-gold)]">road home.</em></h2>
-            <p className="q-ui text-lg text-[var(--q-soft)] mt-6 max-w-md leading-relaxed">For yourself, a family member, a patient you refer, or a physio centre that wants to partner with us. We usually reply within a working day.</p>
+            <h2 className="text-[36px] md:text-[54px] leading-[1.02] tracking-[-0.025em]">Start the <em className="text-[var(--q-gold)]">road home.</em></h2>
+            <p className="q-ui text-base md:text-[17px] text-[var(--q-soft)] mt-6 max-w-md leading-relaxed">For yourself, a family member, a patient you refer, or a physio centre that wants to partner with us. We usually reply within a working day.</p>
             <ul className="mt-12 border-t border-[var(--q-line)]">
               {[
                 { icon: Mail, k: 'Email', v: contact.email, href: `mailto:${contact.email}` },
@@ -579,7 +442,7 @@ export const QuickMode = () => {
         <div className="q-wrap py-16 md:py-24 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div>
             <p className="q-ui text-[12px] tracking-[0.18em] uppercase mb-4 text-[#5c3d06]">Have a few minutes?</p>
-            <p className="text-[40px] md:text-7xl tracking-[-0.025em] leading-[1.02]">Experience the SOUL3 story.</p>
+            <p className="text-[34px] md:text-[54px] tracking-[-0.025em] leading-[1.02]">Experience the SOUL3 story.</p>
           </div>
           <span className="w-20 h-20 md:w-28 md:h-28 rounded-[28px] bg-[#14211f] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
             <Play className="w-7 h-7 text-[#e3a737] fill-[#e3a737]" />
