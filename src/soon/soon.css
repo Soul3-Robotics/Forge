@@ -1,0 +1,37 @@
+/* Coming soon page: paper sky, one gold sun, teal ground. */
+.cs {
+  --ground: clamp(84px, 15svh, 140px);
+  --sun: clamp(260px, min(38vw, 62svh), 560px);
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: max(100svh, 560px);
+  display: flex; flex-direction: column;
+}
+.cs-top { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
+.cs-top img { height: 52px; width: auto; }
+.cs-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: var(--q-soft); transition: color .2s; }
+.cs-back:hover { color: var(--q-ink); }
+
+.cs-copy { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 24px calc(var(--ground) + 24px); pointer-events: none; }
+.cs-copy a { pointer-events: auto; }
+.cs-copy h1 { font-weight: 500; font-size: clamp(56px, 9vw, 132px); line-height: .95; letter-spacing: -.04em; }
+.cs-copy p { max-width: 430px; margin: 24px 0 30px; font-size: 19px; line-height: 1.5; color: var(--q-soft); text-wrap: pretty; }
+.cs-copy .q-btn { font-size: 15px; }
+
+/* The sun comes up once, then everything stays still. */
+.cs-horizon { position: absolute; inset: 0; z-index: -1; }
+.cs-horizon::after { content: ''; position: absolute; inset: auto 0 0; height: var(--ground); background: #113d3b; }
+.cs-sun { position: absolute; right: max(4vw, calc(50vw - 600px)); bottom: calc(var(--ground) - var(--sun) * .3); width: var(--sun); height: var(--sun); border-radius: 50%; background: #e8b04a; animation: cs-rise 1.4s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes cs-rise { from { transform: translateY(45%); } }
+.cs-mascot { position: absolute; z-index: 1; width: calc(var(--sun) * .36); right: calc(max(4vw, 50vw - 600px) + var(--sun) * .32); bottom: calc(var(--ground) - var(--sun) * .045); cursor: pointer; touch-action: manipulation; border-radius: 20px; }
+
+@media (max-width: 760px) {
+  .cs { --sun: min(72vw, 38svh); }
+  .cs-copy { justify-content: flex-start; padding-top: 9svh; padding-bottom: calc(var(--ground) + var(--sun) * .7 + 24px); }
+  .cs-copy p { font-size: 18px; margin: 18px 0 24px; }
+  .cs-top img { height: 42px; }
+  .cs-sun { right: calc(50% - var(--sun) / 2); }
+  .cs-mascot { right: calc(50% - var(--sun) * .18); }
+}
+
+.cs a:focus-visible, .cs button:focus-visible { outline: 3px solid var(--q-teal); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .cs-sun { animation: none; } }

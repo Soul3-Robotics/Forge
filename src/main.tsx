@@ -7,9 +7,10 @@ import { resolveView } from './viewMode'
 const App = lazy(() => import('./App.tsx'))
 const QuickMode = lazy(() => import('./quick/QuickMode.tsx'))
 const MascotsPage = lazy(() => import('./mascots/MascotsPage.tsx'))
+const ComingSoon = lazy(() => import('./soon/ComingSoon.tsx'))
 
 const view = resolveView()
-const View = view === 'quick' ? QuickMode : view === 'mascots' ? MascotsPage : App
+const View = { quick: QuickMode, mascots: MascotsPage, soon: ComingSoon, cinematic: App }[view]
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
